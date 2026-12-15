@@ -1,0 +1,128 @@
+/* Styles for app.py (layout and colors only) */
+
+:root {
+  --bg: #0b0d10; --card: #12151a; --card2: #0e1014; --line: #23272e;
+  --text: #e8eaed; --muted: #8b929c; --green: #3ee48a; --red: #f05252; --amber: #f5b942;
+}
+.stApp {
+  background:
+    radial-gradient(circle at 92% -6%, #161a33 0, #161a33 19%, transparent 19.2%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+header[data-testid="stHeader"] { background: transparent; }
+.block-container { max-width: 1080px; padding-top: 1.4rem; padding-bottom: 1rem; }
+.stApp p, .stApp li, .stApp label, .stApp h1, .stApp h2, .stApp h3 { color: var(--text); }
+
+/* sidebar */
+section[data-testid="stSidebar"] { background: #0f1216; border-right: 1px solid var(--line); }
+section[data-testid="stSidebar"] * { color: var(--text) !important; }
+
+/* top nav */
+.st-key-nav { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.02rem; color: var(--text); }
+.logo { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--green);
+        display: flex; align-items: center; justify-content: center; color: var(--green); font-size: .62rem; font-weight: 800; }
+.st-key-nav button { background: transparent !important; border: none !important; box-shadow: none !important; }
+.st-key-nav button * { color: var(--muted) !important; font-size: .82rem !important; }
+.st-key-nav button:hover * { color: var(--text) !important; }
+[data-testid="stPopoverBody"] { background: var(--card) !important; border: 1px solid var(--line); max-width: 340px; }
+[data-testid="stPopoverBody"] * { color: var(--text) !important; font-size: .85rem; }
+
+/* hero */
+.hero { text-align: center; margin: 44px 0 34px; }
+.tag { color: var(--green); font-size: .66rem; font-weight: 600; letter-spacing: .12em; }
+.tag::before { content: "●"; margin-right: 8px; font-size: .55rem; }
+.hero h1 { display: inline-block; text-align: left; font-size: 3.3rem; line-height: 1.08; font-weight: 800;
+           margin: 16px 0 8px; padding: 0; color: var(--text); }
+.hero p { color: var(--muted) !important; font-size: .92rem; margin: 0; }
+
+/* cards (bordered containers with keys) */
+.st-key-upload_card, .st-key-result_card {
+  background: var(--card); border: 1px solid var(--line) !important; border-radius: 14px; padding: 20px 20px 14px;
+}
+.card-title { font-weight: 700; font-size: 1.02rem; margin: 0; color: var(--text); }
+.card-sub { color: var(--muted) !important; font-size: .78rem; margin: 2px 0 4px; }
+.card-note { color: var(--muted) !important; font-size: .74rem; text-align: center; margin: 2px 0 0; }
+
+/* file uploader -> dashed drop zone like the mockup */
+[data-testid="stFileUploader"] label { display: none; }
+[data-testid="stFileUploaderDropzone"] {
+  background: var(--card2); border: 1.5px dashed #2f343d; border-radius: 12px;
+  padding: 34px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; text-align: center;
+}
+[data-testid="stFileUploaderDropzoneInstructions"] { display: none !important; }
+[data-testid="stFileUploaderDropzone"]::after {            /* icon */
+  content: "🖼"; order: -2; width: 40px; height: 40px; line-height: 40px; border-radius: 10px;
+  background: #1c2027; font-size: 1.1rem; color: var(--green);
+}
+[data-testid="stFileUploaderDropzone"]::before {           /* title + accepted types */
+  content: "Choose an image to analyze\A PNG, JPG or WEBP"; order: -1; white-space: pre-line;
+  color: var(--text); font-size: .85rem; font-weight: 600; line-height: 1.7;
+}
+[data-testid="stFileUploaderDropzone"] button {
+  background: var(--green) !important; border: none !important; border-radius: 8px;
+  padding: 8px 30px; font-size: 0 !important; min-height: 0;
+}
+[data-testid="stFileUploaderDropzone"] button * { display: none !important; }
+[data-testid="stFileUploaderDropzone"] button::after { content: "Choose image"; font-size: .85rem; font-weight: 700; color: #0b0d10; }
+[data-testid="stFileUploaderFile"], [data-testid="stFileUploaderPagination"] { display: none !important; }
+
+/* result card */
+.result-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; margin-top: 8px; }
+.preview { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line);
+           background: var(--card2); min-height: 230px; }
+.preview img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.preview .badge { position: absolute; left: 10px; bottom: 10px; background: rgba(11,13,16,.85); color: var(--text);
+                  font-size: .6rem; font-weight: 700; letter-spacing: .08em; padding: 4px 8px; border-radius: 5px; }
+.score { background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.score-head { color: var(--muted); font-size: .7rem; margin-bottom: 8px; }
+.chip { display: inline-block; font-size: .68rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
+.chip-fake { background: rgba(240,82,82,.14); color: var(--red) !important; }
+.chip-real { background: rgba(62,228,138,.14); color: var(--green) !important; }
+.chip-unc  { background: rgba(245,185,66,.16); color: var(--amber) !important; }
+.num { font-size: 2.3rem; font-weight: 800; line-height: 1; color: var(--text); }
+.num.sm { font-size: 1.5rem; margin-top: 14px; }
+.lbl { font-size: .78rem; font-weight: 600; margin: 4px 0 6px; }
+.lbl.red { color: var(--red); }
+.lbl.green { color: var(--green); }
+.bar { height: 5px; border-radius: 99px; background: #262a31; overflow: hidden; }
+.bar span { display: block; height: 100%; border-radius: 99px; }
+.unc-msg { color: var(--amber); font-size: .72rem; margin-top: 10px; line-height: 1.4; }
+.card-foot { border-top: 1px solid var(--line); margin-top: 12px; }
+.done { color: var(--green) !important; font-size: .78rem; font-weight: 600; }
+
+/* "Reset" link-style button (next to "Analyze another image") */
+.st-key-reset_btn { display: flex; justify-content: flex-end; }
+.st-key-reset_btn button { background: transparent !important; border: none !important; box-shadow: none !important;
+  padding: 0 !important; min-height: 0; }
+.st-key-reset_btn button * { color: var(--muted) !important; font-weight: 600; font-size: .78rem !important; }
+.st-key-reset_btn button:hover * { color: var(--red) !important; }
+
+/* "Analyze another image" = a small file picker that looks like a link */
+.st-key-another_box [data-testid="stFileUploaderDropzone"] {
+  background: transparent !important; border: none !important; padding: 0 !important;
+  flex-direction: row; justify-content: flex-end; gap: 0; min-height: 0;
+}
+.st-key-another_box [data-testid="stFileUploaderDropzone"]::before,
+.st-key-another_box [data-testid="stFileUploaderDropzone"]::after { content: none !important; display: none !important; }
+.st-key-another_box [data-testid="stFileUploaderDropzone"] button {
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  padding: 0 !important; min-height: 0;
+}
+.st-key-another_box [data-testid="stFileUploaderDropzone"] button::after {
+  content: "Analyze another image ↗"; color: var(--text); font-weight: 600; font-size: .78rem;
+}
+.st-key-another_box [data-testid="stFileUploaderDropzone"] button:hover::after { color: var(--green); }
+
+/* estimate notice */
+.notice { margin-top: 16px; border: 1px solid var(--line); border-left: 3px solid var(--amber);
+          background: var(--card); border-radius: 10px; padding: 10px 16px; font-size: .8rem; color: var(--muted); }
+.notice b { color: var(--text); }
+
+/* footer */
+.footer { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 16px;
+          border-top: 1px solid var(--line); font-size: .72rem; }
+.footer span { color: var(--muted) !important; }
