@@ -179,8 +179,6 @@ The model is demonstrated in a local **Streamlit** web app (`app.py`, styles in 
 
 Everything runs locally: images are not saved and are never sent to any external service.
 
-[Add a screenshot of the app here, e.g. `images/app_screenshot.png`, and a link to the demo video, e.g. `demo/CSC173_YourLastName_Final.mp4`.]
-
 ## Discussion
 - **Strengths:**
   - The final model is clearly better than the baseline (+7.4 points, outside the margin of error) and has a ROC-AUC of about 0.80, so its scores rank AI images above real ones most of the time.
@@ -246,14 +244,23 @@ The training notebooks were run in Google Colab and also use `datasets`, `scikit
 
 | File | Purpose |
 |------|---------|
-| `AI_Image_Detection_CifakeOnly.ipynb` | Stage 1: custom CNN trained and tested on CIFAKE, plus the real-world failure test |
-| `AI_Image_Detection_only_OpenFakeDataset.ipynb` | Stage 2: builds the OpenFake subset and trains the ResNet18 baseline (run A, 64.60%) |
-| `AI_Image_Detection_Improving_Model.ipynb` | Runs A to D, comparison table, selection and export of the final model |
 | `detector.py` | Loads the model and prepares images exactly as in training; `predict()` returns the label and P(FAKE) |
 | `best_openfake_resnet18_final.pth` | Final trained weights (run C) |
 | `app.py` | Streamlit demo app |
 | `style.css` | Layout and colors for the app |
 | `images/` | Charts and figures used in this README (exported from the notebooks) |
+
+## Notebooks
+
+The Jupyter notebooks are too large to upload to GitHub, so they are hosted on Google Drive:
+
+[Notebooks (Google Drive)](https://drive.google.com/drive/folders/1UA8tP6cxwYTmURInIe6uzAq0FOfmIkPp?usp=sharing)
+
+| Notebook | Purpose |
+|---|---|
+| `AI_Image_Detection_CifakeOnly.ipynb` | CIFAKE data prep, CNN training and evaluation |
+| `AI_Image_Detection_only_OpenFakeDataset.ipynb` | OpenFake subset, ResNet18 baseline (Run A) |
+| `AI_Image_Detection_Improving_Model.ipynb` | Experiments B, C and D, final model |
 
 [Watch the demo video](https://youtu.be/6FMypsvk--8)
 
