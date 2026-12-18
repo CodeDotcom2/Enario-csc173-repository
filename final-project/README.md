@@ -255,6 +255,8 @@ The training notebooks were run in Google Colab and also use `datasets`, `scikit
 | `style.css` | Layout and colors for the app |
 | `images/` | Charts and figures used in this README (exported from the notebooks) |
 
+[Watch the demo video](https://youtu.be/6FMypsvk--8)
+
 ## References
 [1] Bird, J. J., and Lotfi, A. "CIFAKE: Image Classification and Explainable Identification of AI-Generated Synthetic Images," *IEEE Access*, vol. 12, 2024.  
 [2] Livernoche, V., Arodi, A., Musulan, A., Yang, Z., Salvail, A., Marceau Caron, G., Godbout, J.-F., and Rabbany, R. "OpenFake: An Open Dataset and Platform Toward Large-Scale Deepfake Detection," arXiv:2509.09495, 2025.  
