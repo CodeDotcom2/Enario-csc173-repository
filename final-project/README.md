@@ -264,6 +264,8 @@ The Jupyter notebooks are too large to upload to GitHub, so they are hosted on G
 
 [Watch the demo video](https://youtu.be/6FMypsvk--8)
 
+[Watch the presentation video](https://youtu.be/IhOqH_9abj0)
+
 ## References
 [1] Bird, J. J., and Lotfi, A. "CIFAKE: Image Classification and Explainable Identification of AI-Generated Synthetic Images," *IEEE Access*, vol. 12, 2024.  
 [2] Livernoche, V., Arodi, A., Musulan, A., Yang, Z., Salvail, A., Marceau Caron, G., Godbout, J.-F., and Rabbany, R. "OpenFake: An Open Dataset and Platform Toward Large-Scale Deepfake Detection," arXiv:2509.09495, 2025.  
